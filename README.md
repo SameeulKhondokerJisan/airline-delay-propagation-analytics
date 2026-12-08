@@ -1,5 +1,7 @@
 # US Airline Delays: Where They Start, How They Spread, What They Cost
 
+[![CI](https://github.com/SameeulKhondokerJisan/airline-delay-propagation-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/SameeulKhondokerJisan/airline-delay-propagation-analytics/actions/workflows/ci.yml)
+
 **Which flights, airports and carriers lose the most time, how much of it is delay passed from one flight to the
 next by the same aircraft, and would more scheduled turn time pay for itself?** This project analyses
 14,082,099 scheduled US domestic flights (BTS on-time data, October 2024 to September 2026), links each
@@ -75,6 +77,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all        # download (about 730 MB), stage, warehouse, analysis, model, notebook, tests (about 10 minutes)
 ```
+
+The unit tests run without the data download (`make test`, a few seconds). GitHub Actions runs them, with `ruff check .`, on every push and pull request.
 
 ## Project structure
 

@@ -110,7 +110,6 @@ def main(analysis_only: bool = False) -> dict:
     main_eff = eff[eff["sample"] == "Excluding Hurricane Milton week"]
     effd = {(r.metric, r.period): r for r in main_eff.itertuples()}
     effall = {(r.metric, r.period): r for r in eff[eff["sample"] == "All days"].itertuples()}
-    means = shut["means"].set_index("period")
     sa = shut_airports.copy()
     sa["nas_change"] = sa.nas_min_per_dep_2025 - sa.nas_min_per_dep_2024
     sa["cancel_change"] = sa.cancel_rate_2025 - sa.cancel_rate_2024
