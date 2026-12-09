@@ -135,7 +135,8 @@ def airport_map(ap: pd.DataFrame) -> str:
     for r in d.nlargest(12, "departures").itertuples():
         ax.annotate(r.airport, (r.lon, r.lat), fontsize=7, xytext=(3, 3), textcoords="offset points")
     fig.colorbar(sc, ax=ax, label="Departures 15+ min late (%)")
-    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_xticks([])
+    ax.set_yticks([])
     ax.set_title("Airports (lower 48) by departures (size) and late departures (colour)")
     return _save(fig, "07_airport_map.png")
 

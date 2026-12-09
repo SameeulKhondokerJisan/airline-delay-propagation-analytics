@@ -15,10 +15,10 @@ import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
-from datetime import datetime
 
 VERSION = "18.1"
 
@@ -81,7 +81,7 @@ class DataSource:
         roles = roles or {}
         cols = []
         for col, dtype in frame.dtypes.items():
-            is_date = (dtype == object and frame[col].notna().any()
+            is_date = (dtype == object and frame[col].notna().any()  # noqa: E721
                        and frame[col].dropna().astype(str).str.fullmatch(r"\d{4}-\d{2}-\d{2}").all())
             if is_date:
                 cols.append(Column(col, "date", "dimension", "ordinal", captions.get(col), (formats or {}).get(col)))
@@ -388,8 +388,16 @@ def build_workbook(sources: list[DataSource], worksheets: list[Worksheet], dashb
 
 def write_hyper(ds: DataSource, path: Path) -> Path:
     """Write ds.csv to a Hyper extract with table Extract.Extract (the layout Tableau expects)."""
-    from tableauhyperapi import (Connection, CreateMode, HyperProcess, Inserter, SqlType, TableDefinition,
-                                 TableName, Telemetry)
+    from tableauhyperapi import (
+        Connection,
+        CreateMode,
+        HyperProcess,
+        Inserter,
+        SqlType,
+        TableDefinition,
+        TableName,
+        Telemetry,
+    )
     sql_types = {"string": SqlType.text(), "integer": SqlType.big_int(), "real": SqlType.double(),
                  "boolean": SqlType.bool(), "date": SqlType.date()}
     frame = pd.read_csv(ds.csv)

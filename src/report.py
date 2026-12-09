@@ -58,7 +58,6 @@ def render(results: dict) -> None:
     b60, b45, bpm = results["buffer"]["all_60_15"], results["buffer"]["all_45_10"], results["buffer"]["pm_60_15"]
     e60, e45, epm = (buffer_economics(x, months) for x in (b60, b45, bpm))
     total_prop = results["buffer"]["total_propagated_minutes"]
-    sh = {x["carrier"]: x for x in results["carriers"]}
     top_airports = results["shutdown"]["airports"][:3]
 
     def poss(name: str) -> str:
@@ -111,7 +110,7 @@ def render(results: dict) -> None:
          f"even only if extra ground time costs less than ${e60['break_even']:.2f} a minute. Passengers would save "
          f"{_usd(e60['passenger_saving'])} a year in time. The same buffer on afternoon turns only (departures from "
          f"15:00) breaks even at ${epm['break_even']:.2f} a minute."),
-        (f"**The 2025 shutdown hit hardest once the FAA cut flights.** "
+        ("**The 2025 shutdown hit hardest once the FAA cut flights.** "
          + pre_txt
          + f" During the shutdown days with flight cuts (7-12 November), NAS delay rose by {nas_cut['effect']:+.1f} "
            f"minutes per flight ({ci(nas_cut)}), cancellations by {can_cut['effect'] * 100:+.1f} points "
